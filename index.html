@@ -199,6 +199,12 @@ function setAnims(...bs){anims=Object.assign({},...bs.map(parseIFP));forced='';l
 function list(){const q=$('q').value.toLowerCase(),a=Object.values(anims);$('cnt').textContent=a.length;$('anims').innerHTML=['',...a.map(a=>a.name)].filter(n=>n.toLowerCase().includes(q)).map(n=>`<button data-n="${n}" class="${n==forced?'on':''}">${n||'Обычная'}</button>`).join('')}
 const bones=new Map(fr.map(b=>[b.userData.id,b]));
 const tq=new T.Quaternion();
+// заглушки, пока не загрузился код онлайна
+function netFrame(){}
+function netStart(){}
+function netCar(){return false}
+function netRay(){}
+function netDamage(){}
 let dead=false,dieAn='',netAn='woman_idlestance';
 const ME={fr,bones,cur:'',at:0};
 function animate(name,dt,o=ME){const{fr,bones}=o;name=name.toLowerCase();const a=anims[name];if(!a)return;
@@ -502,4 +508,5 @@ function netFrame(dt){
     if(o.car){o.car.visible=!!d.c;if(d.c){const c=o.car;c.position.set(c.position.x+(d.c[0]-c.position.x)*k,.83,c.position.z+(d.c[1]-c.position.z)*k);c.rotation.y=turn(c.rotation.y,d.c[2])}}
     setTag(o.tag,nm(id),d.hp);placeTag(o.tag,o.x,o.y+(d.hp<=0?.8:2.05),o.z)}}
 {const e=document.createElement('div');e.id='online';e.style.cssText=`position:absolute;left:50%;top:${px(8.5)};transform:translateX(-50%);font-size:${px(2.5)};pointer-events:none`;$('g').insertBefore(e,$('joy'))}
+if(play)netStart();
 </script></body></html>
